@@ -24,7 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'nav_goal = rover_navigation.nav_goal:main'
+            'nav_goal = rover_navigation.nav_goal:main',
+            'waypoint_nav = rover_navigation.waypoint_nav:main',
         ],
     },
 )
