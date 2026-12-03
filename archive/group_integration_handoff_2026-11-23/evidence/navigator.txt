@@ -1,0 +1,8 @@
+COMMAND: ros2 lifecycle get /bt_navigator
+EXIT CODE: 0
+
+STDOUT:
+active [3]
+
+STDERR:
+

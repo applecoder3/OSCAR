@@ -1,0 +1,34 @@
+OSCAR ROVER -- CONTEXT FOR THE TEAM'S AI ASSISTANT
+
+You are helping integrate a team-built OSCAR rover with the included ROS 2 Jazzy navigation package. Use the provided source files as authoritative for THIS package. Do not assume the hardware matches the WSL simulator. Ask for actual Pi/firmware output only when required for the current integration step, and use precise commands with the correct ROS 2 Jazzy syntax.
+
+PRIMARY OBJECTIVE
+Integrate the included navigation software on the group's current Raspberry Pi setup without replacing working code. Then build/assess the separate Pico firmware candidate without overwriting the working firmware. Then verify the physical UART protocol with motors disabled. Only after those gates pass should the team proceed to controlled motor and navigation trials.
+
+PACKAGE CONTENTS
+- oscar_preflight/: ROS 2 Jazzy package with oscar_serial_bridge, rear_odometry, candidate outlet perception/approach, launches and package metadata.
+- config/nav2_rover.yaml: corrected, conservative Nav2 configuration, duplicated under oscar_preflight/config.
+- firmware/oscar_autonomous.c: proposed, UNCOMPILED firmware target; it is not a verified drop-in replacement. firmware/INSTALL_IN_ETHAN_WORKTREE.md has technical build details.
+- scripts/: additive colcon build helper, read-only Pi preflight, virtual UART/Pico and map/scan test harness.
+- tests/: source-contract tests. evidence/: WSL-only ROS diagnostics.
+- docs/ROS_AND_PICO_CONTRACT.md, KNOWN_GAPS_AND_PATCHES.md, VALIDATION_GATES.md: technical interfaces and limits, NOT evidence of hardware readiness.
+
+WORKING RULES
+1. Determine the actual Pi OS, ROS/container context, workspace path and package names before issuing build commands. The previously reported container name oscar-ros-lidar and /workspace bind mount are examples, not verified current values.
+2. Inspect the existing Pico firmware repository (complete CMake, oscar_hw.h, diag.c, quadrature_encoder.pio, motor driver code), pin map and existing test firmware before adapting the candidate. Do not overwrite working firmware or flash a candidate without build and safety review.
+3. Preserve the existing rover_navigation package and sensor drivers. Build oscar_preflight additively; do not launch duplicate UART bridges, odometry publishers, or static map->odom TF alongside SLAM.
+4. Map UART RX/TX and common ground using actual wiring. Check 3.3 V logic compatibility. Use OSCAR_V1 line protocol only if physical firmware implements it; Ethan's original diagnostic firmware used a separate keystroke interface.
+5. Start read-only Pi ROS/topic checks, then motor-OFF firmware protocol checks (HELLO, ENC, DISARM), then wheels-raised tests with real emergency stop, then controlled floor tests. Do not remove the scan/odom watchdog just to obtain movement.
+6. The physical rover has mecanum wheels. Two rear encoders do NOT uniquely observe vx, vy and yaw. Current code disables strafe and uses provisional dimensions. Do not present this as calibrated mecanum localization.
+7. Nav2 is REAL software in WSL, but the LiDAR, occupancy map, Pico and encoder values there were SYNTHETIC. Only ComputePathToPose (one meter) succeeded; closed-loop NavigateToPose and real hardware control are not validated.
+8. Report each outcome as CONFIRMED / FAILED / UNKNOWN with exact commands and relevant logs. Prefer one actionable test at a time and avoid changing multiple subsystems simultaneously.
+
+INTEGRATION ORDER
+A. Inspect actual Pi environment and existing nodes; check conflicts before building.
+B. Build and source oscar_preflight alongside existing packages using scripts/build_preflight.sh and confirm node executables launch.
+C. Inspect the candidate firmware against the team's complete known-working Pico tree; build with OSCAR_ENABLE_MOTOR_OUTPUT=0 and no flash until reviewed.
+D. Verify serial device and motor-OFF OSCAR_V1 heartbeat/ENC parsing, or adapt the protocol with explicit approval.
+E. Verify real /scan, /odom, TF, collision monitor, lifecycle and command routing with one physical velocity owner.
+F. Only then proceed with physically supervised wheels-raised sign/watchdog/e-stop tests and controlled floor navigation; validate camera/outlet approach later.
+
+REQUEST THE NEXT OBSERVABLE FACT FROM THE TEAM RATHER THAN ASSUMING HARDWARE ACCESS.

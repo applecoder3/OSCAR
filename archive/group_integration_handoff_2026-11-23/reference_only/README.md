@@ -1,0 +1,1 @@
+`create_uart_container.sh` is archived for reference from the original prototype, not endorsed as a one-click installer. It assumes exact Docker names, `/dev/ttyUSB0`, a specific host account and permissions. Only adapt it after verifying the Pi's actual configuration.

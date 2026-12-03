@@ -1,0 +1,29 @@
+COMMAND: ros2 node list
+EXIT CODE: 0
+
+STDOUT:
+/behavior_server
+/bt_navigator
+/bt_navigator_navigate_through_poses_rclcpp_node
+/bt_navigator_navigate_to_pose_rclcpp_node
+/collision_monitor
+/controller_server
+/docking_server
+/global_costmap/global_costmap
+/lifecycle_manager_navigation
+/local_costmap/local_costmap
+/oscar_rear_odometry
+/oscar_serial_bridge
+/oscar_virtual_environment
+/planner_server
+/route_server
+/smoother_server
+/static_transform_publisher_ljcs0R0AhW5yLl2v
+/static_transform_publisher_pV2qL1aVe8goieow
+/transform_listener_impl_5db408925ef0
+/transform_listener_impl_64964b958120
+/velocity_smoother
+/waypoint_follower
+
+STDERR:
+

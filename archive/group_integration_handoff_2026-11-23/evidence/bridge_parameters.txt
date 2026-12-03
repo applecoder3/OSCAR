@@ -1,0 +1,24 @@
+COMMAND: ros2 param dump /oscar_serial_bridge
+EXIT CODE: 0
+
+STDOUT:
+/oscar_serial_bridge:
+  ros__parameters:
+    allow_strafe: false
+    baud: 115200
+    enable_hardware: true
+    enable_odom_guard: true
+    enable_scan_guard: true
+    firmware_hello_timeout_s: 1.5
+    max_angular_z: 0.4
+    max_command_age_s: 0.35
+    max_linear_x: 0.15
+    max_sensor_age_s: 0.75
+    port: /tmp/oscar_uart/pi
+    serial_timeout_s: 0.03
+    start_type_description_service: true
+    use_sim_time: false
+
+
+STDERR:
+

@@ -1,0 +1,8 @@
+COMMAND: ros2 lifecycle get /controller_server
+EXIT CODE: 0
+
+STDOUT:
+active [3]
+
+STDERR:
+

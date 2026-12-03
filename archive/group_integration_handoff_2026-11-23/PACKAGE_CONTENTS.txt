@@ -1,0 +1,9 @@
+OSCAR -- GROUP INTEGRATION ARCHIVE
+
+Includes ROS 2 navigation source, Nav2 configuration, Pico UART bridge and autonomous firmware candidate, simulation harness, tests, and collected WSL evidence.
+
+AI_INSTRUCTIONS/01_PASTE_INTO_TEAM_AI.txt -- paste into the team's AI assistant to provide matching integration context.
+AI_INSTRUCTIONS/02_INTERFACE_AND_VERIFICATION.txt -- verified interfaces, assumptions, gaps and state of testing.
+AI_INSTRUCTIONS/03_SAFE_COMMANDS_FOR_AI.txt -- non-destructive inspection and package build command patterns.
+
+The ZIP does not contain validated hardware firmware or real-hardware test results. Working firmware is not overwritten by these files. Firmware remains motor-output-disabled by default.

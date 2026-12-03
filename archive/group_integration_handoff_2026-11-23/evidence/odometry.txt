@@ -1,0 +1,11 @@
+COMMAND: ros2 topic echo /odom nav_msgs/msg/Odometry --field pose.pose.position --once
+EXIT CODE: 0
+
+STDOUT:
+x: 0.0
+y: 0.0
+z: 0.0
+---
+
+STDERR:
+

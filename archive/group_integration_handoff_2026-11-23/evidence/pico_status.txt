@@ -1,0 +1,9 @@
+COMMAND: ros2 topic echo /pico/status std_msgs/msg/String --once
+EXIT CODE: 0
+
+STDOUT:
+data: firmware_ready=True;armed=False;drive_ok=False;scan_ok=True;odom_ok=True;estop=False
+---
+
+STDERR:
+

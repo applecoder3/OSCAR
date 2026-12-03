@@ -1,0 +1,33 @@
+OSCAR INTEGRATION FACTS AND VALIDATION STATUS
+
+ROS 2 Jazzy topic chain observed in WSL:
+Nav2 controller/behaviors => /cmd_vel_nav (Twist) => velocity_smoother => /cmd_vel_smoothed (Twist) => collision_monitor => /cmd_vel (Twist) => oscar_serial_bridge => ASCII UART => Pico.
+Pico cumulative rear-encoder lines (ENC left right) => /pico/telemetry_raw => rear_odometry => /odom and odom->base_link.
+Sensors: /scan LaserScan, /map OccupancyGrid; transforms: map->odom, odom->base_link, base_link->base_laser. Actual map->odom must come from SLAM/localization.
+
+UART OSCAR_V1 (115200, newline-terminated ASCII), current proposed interface:
+Pi->Pico: ARM, VEL +0.0500 +0.0000 +0.0000 (vx vy wz), DISARM, STOP.
+Pico->Pi: HELLO OSCAR_V1, ENC <rear_left_ticks> <rear_right_ticks>.
+This is NOT the old diagnostic firmware's g/w/s/x command protocol. The physical port, pins, signs and firmware are NOT yet confirmed. Bridge arming requires /pico/arm true, handshake, fresh command, scan and odometry, and no latched estop.
+
+VERIFIED IN WSL
+- ROS serial bridge and rear odometry nodes running; virtual Pico handshake and velocity reception observed.
+- Synthetic encoder data -> /odom and odom->base_link; stationary encoder model verified stable at 0.0 m when disarmed.
+- Nav2 planner/controller/BT navigator lifecycle active.
+- Synthetic /map and /scan publishing; costmaps available.
+- ComputePathToPose succeeded to a 1 m goal in an empty virtual map.
+- Source tests reported 19 passing tests in the generated handoff (12 contract + 7 kinematics).
+
+NOT VERIFIED
+- Pi install/build, actual motor responses, RP2040 compile or flashed firmware, real UART communications.
+- Full NavigateToPose closed-loop success; realistic 4-wheel mecanum response or physical wheel/encoder calibration.
+- Real LD19 obstacle avoidance, SLAM localization, physical camera/YOLO performance or outlet approach.
+
+KNOWN CALIBRATION PLACEHOLDERS
+- Wheel diameter 0.080 m and rear wheel encoder 2464 counts/rev came from preliminary headers; verify at the wheel.
+- 0.20 m rotation arm and motor sign mapping in firmware are provisional.
+- Virtual LiDAR base_link->base_laser +0.15 m and map->odom identity are synthetic placeholders.
+- Conservative bridge vx clamp 0.15 m/s and yaw 0.4 rad/s, vy blocked; tune after physical characterization.
+
+NOTES FOR AN AI ASSISTANT
+Read the actual sources before modifying: oscar_preflight/oscar_preflight/serial_bridge.py, rear_odometry.py, oscar_preflight/launch/rover_nav2.launch.py, config/nav2_rover.yaml, firmware/oscar_autonomous.c, and docs/ROS_AND_PICO_CONTRACT.md. Check actual firmware/CMakeLists.txt and oscar_hw.h FROM THE GROUP before proposing compile commands.

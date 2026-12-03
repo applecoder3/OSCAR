@@ -1,0 +1,10 @@
+COMMAND: ros2 param dump /collision_monitor
+EXIT CODE: 0
+
+STDOUT:
+/collision_monitor:
+  ros__parameters: {}
+
+
+STDERR:
+

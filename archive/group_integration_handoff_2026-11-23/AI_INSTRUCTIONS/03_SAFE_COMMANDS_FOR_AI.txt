@@ -1,0 +1,28 @@
+OSCAR PI VALIDATION -- REFERENCE COMMANDS FOR TEAM AI
+
+Do not run as a fixed checklist blindly. Adapt to verified host/container names and filesystem paths. Commands in this document are read-only unless labeled BUILD.
+
+ON PI HOST, READ-ONLY:
+  docker ps --format '{{.Names}}  {{.Status}}'
+  ls -l /dev/serial0 /dev/ttyAMA0 /dev/ttyUSB0 2>/dev/null || true
+  readlink -f /dev/serial0 2>/dev/null || true
+  ls -l ~/oscar_ros 2>/dev/null || true
+
+IN VERIFIED ROS JAZZY SHELL, READ-ONLY:
+  source /opt/ros/jazzy/setup.bash
+  ros2 node list
+  ros2 topic list -t
+  ros2 topic info /scan -v
+  ros2 topic info /cmd_vel -v
+  ros2 topic info /odom -v
+  ros2 action list -t
+  ros2 lifecycle get /planner_server
+  ros2 lifecycle get /controller_server
+  ros2 lifecycle get /bt_navigator
+
+BUILD ONLY AFTER CONFIRMING A NEW/SAFE WORKSPACE PATH:
+  bash scripts/build_preflight.sh /path/to/existing_or_new_ros2_ws
+
+Before any physical serial bridge activation, ensure that the physical firmware speaks OSCAR_V1 and motor outputs are disabled and verify no other process controls the same UART. The current bridge requires -p enable_hardware:=true and an actual device path, but these are not a general-purpose activation instruction. Do not publish /pico/arm true as a diagnostic shortcut.
+
+No launch command for simulated sensors, static map->odom, or the virtual Pico belongs on a moving real rover.
